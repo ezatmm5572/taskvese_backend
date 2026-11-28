@@ -162,6 +162,7 @@ export const getChanges = async (req, res, next) => {
     });
     const accessChanged = (config?.updatedAt && config.updatedAt >= sinceDate) ||
         (override?.updatedAt && override.updatedAt >= sinceDate) || !!accessAuditChanged;
+    const changedNotifications = await notificationModel.find({ user: req.member._id, createdAt: { $gte: sinceDate } }).distinct("_id");
     successResponse({
         res,
         status: 200,
