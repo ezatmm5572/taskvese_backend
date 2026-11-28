@@ -172,6 +172,7 @@ app.use("/api/cron", cronRouter);
 
 // Standardized error handling middleware
 app.use((err, req, res, next) => {
+    console.error("API error", req.method, req.originalUrl, err?.name, err?.code, err?.message, err?.stack);
     let status = err.statusCode || (err.code === 11000 ? 409 : (err.name === "ValidationError" ? 422 : 500));
     let code = err.errorCode || err.code;
 
